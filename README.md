@@ -1,130 +1,77 @@
-# 🍽️ Meal Planner & Recipe Manager
+# 🍽 MealCraft — Meal Planner & Recipe Manager
 
-A fully offline, single-file web application for planning meals, managing recipes, generating grocery lists, and consolidating cooking steps — secured with SHA-256 passphrase hashing.
+> A fully offline, single-file web application for managing recipes, planning meals, and organizing your grocery shopping — no installation, no server, no internet required.
 
-***
+---
 
-## ✨ Features
+## 📦 What's Inside
 
-- **Meal Library** — Add, view, edit, and delete meals with full recipe details
-- **Smart Search & Filters** — Search by name or ingredient; filter by category (Breakfast, Lunch, Dinner) and consumer type (Adult, Toddler); sort A–Z or Z–A
-- **Grouped Display** — Meals automatically grouped into Adult and Toddler sections
-- **Meal Planner** — Auto-generate a 1–7 day meal plan with randomized, deduplicated assignments per category
-- **Grocery List** — Merged, case-insensitive deduplicated ingredient list across your entire plan
-- **Cooking Steps** — Structured per-day, per-meal step consolidation
-- **Export & Print** — Print-ready layout; export to PDF via the browser print dialog
-- **Passphrase Protection** — Edit and Delete actions secured with SHA-256 hashed passphrase via the Web Crypto API
-- **Offline-first** — Zero dependencies, zero internet required after download
-- **localStorage Persistence** — All data saved automatically in the browser
+| File | Description |
+|------|-------------|
+| `index.html` | The complete application — open in any modern browser |
+| `README.md` | This file — setup, usage, and feature overview |
+| `DOCUMENTATION.md` | Full technical and user documentation |
+| `LICENSE` | MIT License |
 
-***
+---
 
-## 🚀 Getting Started
+## 🚀 Quick Start
 
-### Requirements
+1. Download `index.html`
+2. Open it in any modern browser (Chrome, Firefox, Edge, Safari)
+3. No installation, no internet connection, no server needed
+4. All data is saved automatically in your browser's `localStorage`
 
-- Any modern web browser: **Chrome**, **Firefox**, **Edge**, or **Safari**
-- No installation, no server, no build tools
+> ⚠️ **Important:** Data is stored per browser. Clearing your browser data or using a different browser will not carry over your saved meals and grocery list.
 
-### Running the App
+---
 
-1. Download `meal-planner.html`
-2. Double-click to open it in your browser
-3. Start adding meals!
+## 🔐 Default Passphrase
 
-***
+Editing and deleting meals and grocery items requires passphrase authentication.
 
-## 🔐 Passphrase Protection
+**Default passphrase: `1234`**
 
-Edit and Delete are protected by a **SHA-256 hashed passphrase** using the browser's native Web Crypto API.
+To change it, see the [Changing the Passphrase](#-changing-the-passphrase) section in `DOCUMENTATION.md`.
 
-**Default passphrase:** `admin1234`
+---
 
-### Changing the Passphrase
+## ✨ Features at a Glance
 
-Run this in your browser's DevTools Console (`F12` → Console):
+- **Manage Meals** — Add, edit, view, and delete recipes with ingredients and cooking steps
+- **Meal Planner** — Auto-generate a 1–7 day random meal plan by consumer type
+- **Custom Meal Plan** — Hand-pick meals and build your own plan
+- **Grocery List** — Manual checklist with auto-aggregated ingredients from your plans
+- **Search** — Live search on both the Manage Meals and Custom Meal tabs
+- **Dark Mode** — Toggle between light and dark themes
+- **Print / Export** — Full print layout with meal plan, ingredients, steps, and grocery list
 
-```javascript
-crypto.subtle.digest("SHA-256", new TextEncoder().encode("your-passphrase"))
-  .then(b => Array.from(new Uint8Array(b)).map(x => x.toString(16).padStart(2, '0')).join(''))
-  .then(console.log)
-```
+---
 
-Copy the output and replace the value of `APP_PASSPHRASE_HASH` in `meal-planner.html`:
+## 🌐 Browser Compatibility
 
-```javascript
-// 🔐 CHANGE THIS HASH to your own
-const APP_PASSPHRASE_HASH = "your-new-hash-here";
-```
+| Browser | Supported |
+|---------|-----------|
+| Chrome 90+ | ✅ |
+| Firefox 90+ | ✅ |
+| Edge 90+ | ✅ |
+| Safari 15+ | ✅ |
+| Opera 80+ | ✅ |
 
-> ⚠️ Never store the plain-text passphrase in the file. Only the hash is stored.
+> `crypto.subtle` (used for passphrase hashing) requires a **secure context**. Opening `index.html` directly from your filesystem works in Chrome and Edge. Firefox may require the file to be served over `http://localhost`. See `DOCUMENTATION.md` for details.
 
-***
+---
 
-## 📁 Project Structure
+## 🛠 Tech Stack
 
-```
-meal-planner.html          ← Entire application (HTML + CSS + JS)
-README.md                  ← Project overview and usage guide
-LICENSE.md                 ← MIT License
-meal-planner-documentation.md  ← Full user documentation
-```
+- **HTML5** — Semantic, accessible markup
+- **CSS3** — Custom properties, CSS Grid, Flexbox, `clamp()` fluid type scale
+- **Vanilla JavaScript (ES2020+)** — No frameworks, no dependencies
+- **Web Crypto API** — SHA-256 passphrase hashing via `crypto.subtle`
+- **localStorage** — Client-side persistence
 
-***
-
-## 🗃️ Meal Data Model
-
-Each meal is stored in `localStorage` under the key `"meals"` as a JSON array:
-
-```json
-{
-  "id": "unique-string",
-  "name": "Chicken Adobo",
-  "categories": ["Lunch", "Dinner"],
-  "ingredients": ["500g chicken", "1/4 cup soy sauce", "1/4 cup vinegar"],
-  "steps": ["Marinate chicken for 30 mins", "Sauté garlic", "Add chicken and simmer"],
-  "prepTime": "45 mins",
-  "consumerType": "Adult"
-}
-```
-
-***
-
-## 🖨️ Printing & PDF Export
-
-Once a plan is generated, use the **Print** or **Export to PDF (Print)** buttons. The print stylesheet hides all UI chrome — only the meal plan, grocery list, and cooking steps are rendered.
-
-To save as PDF: in the browser print dialog, set the **Destination** to **Save as PDF**.
-
-***
-
-## 🛡️ Security Notes
-
-- No plain-text passphrase is stored anywhere
-- No data is sent to any server — everything stays in your browser
-- Passphrase verification uses `crypto.subtle.digest("SHA-256", ...)` — a native, tamper-resistant browser API
-- localStorage data is scoped to your device and browser only
-
-***
-
-## ⚠️ Known Limitations
-
-- Data is stored in `localStorage` — clearing browser site data will erase all meals
-- The app is not multi-device; data does not sync across browsers or devices
-- PDF export quality depends on the browser's built-in print renderer
-- Internet Explorer is not supported
-
-***
+---
 
 ## 📄 License
 
-This project is licensed under the **MIT License**. See [LICENSE.md](LICENSE.md) for full terms.
-
-***
-
-## 📬 Usage Tips
-
-- Add at least one meal per category (Breakfast, Lunch, Dinner) before generating a plan
-- Use descriptive ingredient entries (e.g., `"2 cups jasmine rice"`) for a more actionable grocery list
-- Print or screenshot your plan regularly as a backup
-- Use the **Clear filters** link to reset all search and filter state instantly
+MIT License — see `LICENSE` for details.
